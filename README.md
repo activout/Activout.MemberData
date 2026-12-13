@@ -134,6 +134,30 @@ working on this repository, link instead of installing:
 Each release has a `SHA256SUMS` file and a build provenance attestation:
 `gh attestation verify <file> -R activout/Activout.MemberData`.
 
+## Verifying packages
+
+NuGet.org signs every package it serves, and each package also has a
+[build provenance attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations)
+that links it to this repository, workflow and commit.
+
+Check the NuGet.org signature first:
+
+```bash
+curl -fLo package.nupkg https://api.nuget.org/v3-flatcontainer/activout.memberdata/1.0.0/activout.memberdata.1.0.0.nupkg
+dotnet nuget verify package.nupkg --all -v normal
+```
+
+Then check the attestation. NuGet.org's signature is a file added to the package, which changes its hash, so remove
+that file first:
+
+```bash
+zip -d package.nupkg .signature.p7s
+gh attestation verify package.nupkg -R activout/Activout.MemberData
+```
+
+The `.nupkg` files on the [GitHub releases](https://github.com/activout/Activout.MemberData/releases) don't have that signature, so
+`gh attestation verify` works on them as they are.
+
 ## Documentation
 
 - [LinkedIn setup](docs/dma-setup.md): developer app, product, scope, token generation
