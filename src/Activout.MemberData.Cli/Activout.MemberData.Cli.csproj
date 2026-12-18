@@ -13,8 +13,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.CommandLine" Version="3.0.0" />
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+    <PackageReference Include="System.CommandLine" Version="3.0.1" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
     <PackageReference Include="Activout.DatabaseClient.Dapper" Version="5.1.0" />
     <PackageReference Include="Dapper" Version="2.1.100" />
   </ItemGroup>
